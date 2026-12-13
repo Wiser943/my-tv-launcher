@@ -1,0 +1,6 @@
+{
+  "appId": "com.zn.tvlauncher",
+  "appName": "TV Launcher",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

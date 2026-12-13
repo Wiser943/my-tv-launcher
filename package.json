@@ -1,0 +1,15 @@
+{
+  "name": "mxq-tv-launcher",
+  "version": "1.0.0",
+  "description": "Custom TV Launcher",
+  "scripts": {
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
