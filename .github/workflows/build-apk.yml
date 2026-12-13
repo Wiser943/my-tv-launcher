@@ -2,7 +2,9 @@ name: Build TV Launcher APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - master
+      - main
   workflow_dispatch:
 
 jobs:
@@ -39,15 +41,12 @@ jobs:
           with open(path, "r") as f:
               xml = f.read()
 
-          # Add QUERY_ALL_PACKAGES so launcher can list installed apps
           if "QUERY_ALL_PACKAGES" not in xml:
               xml = xml.replace("<application", "<uses-permission android:name=\"android.permission.QUERY_ALL_PACKAGES\" />\n    <application", 1)
 
-          # Force landscape orientation on MainActivity
           if "android:screenOrientation" not in xml:
               xml = xml.replace("android:name=\".MainActivity\"", "android:name=\".MainActivity\"\n            android:screenOrientation=\"landscape\"", 1)
 
-          # Add HOME and DEFAULT categories so Android recognizes it as a Launcher
           target = "<category android:name=\"android.intent.category.LAUNCHER\" />"
           replacement = """<category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
