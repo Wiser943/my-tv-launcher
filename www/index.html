@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus{outline:none}
 
 /* ---------- boot ---------- */
-#boot{position:fixed;inset:0;z-index:50;background:#0b0908;display:grid;place-items:center;
+#boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#0b0908;display:grid;place-items:center;
   transition:opacity .9s ease .1s}
 #boot.done{opacity:0;pointer-events:none}
 .mark{display:grid;place-items:center;gap:1.6rem}
@@ -37,13 +37,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @font-face{font-family:"ClockFont";src:url("fonts/clock.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 /* ---------- lock ---------- */
-#lock{position:fixed;inset:0;z-index:20;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+#lock{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
 #lock.gone{transform:translateY(-100%);opacity:.4;pointer-events:none}
-.layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+.layer{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;opacity:0;
   transition:opacity 1.6s ease}
 .layer.on{opacity:1;animation:kb 14s ease-out forwards}
 @keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.07)}}
-#lock::after{content:"";position:absolute;inset:0;pointer-events:none;
+#lock::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
   background:linear-gradient(rgba(0,0,0,.35),transparent 30%,transparent 65%,rgba(0,0,0,.5))}
 .clock{position:absolute;z-index:2;top:11vh;left:0;right:0;text-align:center;text-shadow:0 .2rem 2rem rgba(0,0,0,.35)}
 .clock{font-family:"ClockFont","Montserrat","Poppins","sans-serif-black","Roboto","Arial Black",system-ui,sans-serif}
@@ -62,9 +62,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dots i.on{background:#fff;width:1.4rem;border-radius:1rem}
 
 /* ---------- home ---------- */
-#home{position:fixed;inset:0;display:flex;flex-direction:column;padding:2.4rem 3.4rem;gap:1.6rem;
+#home{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;padding:2.4rem 3.4rem;gap:1.6rem;
   background:radial-gradient(120% 90% at 20% 0%,#5b4a3c 0,#2a211b 45%,#120f0d 100%)}
-#home .wall{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.55) saturate(1.2);transform:scale(1.15);opacity:.9}
+#home .wall{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.55) saturate(1.2);transform:scale(1.15);opacity:.9}
 .glass{background:var(--glass);border:1px solid var(--edge);border-radius:2.2rem;
   backdrop-filter:blur(34px) saturate(1.4);-webkit-backdrop-filter:blur(34px) saturate(1.4);
   box-shadow:0 1.4rem 4rem rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -119,9 +119,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #ctx b{font-size:1.5rem;margin-bottom:.4rem}
 .cb{padding:.9rem 1.2rem;border-radius:1.2rem;text-align:left;font-size:1.25rem;background:rgba(255,255,255,.08)}
 .cb:focus{background:#fff;color:#1c1612}
-#vp{position:fixed;inset:0;z-index:40;background:#000}
+#vp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:#000}
 #vp[hidden]{display:none}
-#vv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#vv{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
 #vlib{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48rem;max-height:80vh;overflow:auto;padding:2rem;background:rgba(30,24,20,.85)}
 #vlib[hidden]{display:none}
 #vlib h2{font-size:2rem;margin-bottom:1rem}
@@ -139,6 +139,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #vol.on{opacity:1}
 #vol i{position:absolute;bottom:0;left:0;right:0;background:#fff}
 @media (prefers-reduced-motion:reduce){.layer.on{animation:none}.hint{animation:none}}
+
+/* old-WebView compatibility: no flex "gap", no "inset" */
+.top,.pill,.tabs,.status,.dots,.app,#ctx,#wbar,.q button{gap:0}
+.top>*+*{margin-left:1.4rem}
+.pill>*+*{margin-left:.7rem}
+.tabs>*+*{margin-left:.5rem}
+.status>*+*{margin-left:1.6rem}
+.dots>*+*{margin-left:.6rem}
+.app>*+*{margin-top:.65rem}
+#ctx>*+*{margin-top:.6rem}
+#wbar>*+*{margin-left:.8rem}
+#lock.gone{visibility:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s,visibility 0s linear .7s}
 </style>
 </head>
 <body>
@@ -205,12 +217,12 @@ const SLIDE_MS    = 9000;                  // carousel interval
 const IDLE_LOCK_MS= 3 * 60 * 1000;        // return to lock screen after idle
 const USER        = 'Zaddy Orphicial';
 const APPS = [ // pkg = Android package name
-  {n:'YouTube',  pkg:'com.google.android.youtube.tv',      c:'#e62117', g:'watch', t:'▶'},
-  {n:'Spotify',  pkg:'com.spotify.tv.android',             c:'#1db954', g:'music', t:'S', web:'https://open.spotify.com'},
-  {n:'YT Music', pkg:'com.google.android.youtube.tvmusic', c:'#d6322a', g:'music', t:'♪', web:'https://music.youtube.com'},
-  {n:'Files',    pkg:'com.android.documentsui',            c:'#5f6b7a', g:'tools', t:'F'},
-  {n:'Browser',  pkg:'com.android.chrome',                 c:'#3b82f6', g:'tools', t:'B'},
-  {n:'Settings', pkg:'com.android.tv.settings',            c:'#6b5b95', g:'tools', t:'⚙'},
+  {n:'YouTube',  pkg:'com.google.android.youtube.tv',      c:'#e62117', g:'watch', t:'▶', alt:['com.google.android.youtube','com.liskovsoft.smarttubetv','com.liskovsoft.smarttubetv.beta']},
+  {n:'Spotify',  pkg:'com.spotify.tv.android',             c:'#1db954', g:'music', t:'S', alt:['com.spotify.music'], web:'https://open.spotify.com'},
+  {n:'YT Music', pkg:'com.google.android.youtube.tvmusic', c:'#d6322a', g:'music', t:'♪', alt:['com.google.android.apps.youtube.music'], web:'https://music.youtube.com'},
+  {n:'Files',    pkg:'com.android.documentsui',            c:'#5f6b7a', g:'tools', t:'F', alt:['com.google.android.documentsui']},
+  {n:'Browser',  pkg:'com.android.chrome',                 c:'#3b82f6', g:'tools', t:'B', alt:['com.android.browser']},
+  {n:'Settings', pkg:'com.android.tv.settings',            c:'#6b5b95', g:'tools', t:'⚙', alt:['com.android.settings']},
 ];
 const TABS = [['all','All apps'],['watch','Watch'],['music','Music'],['tools','Tools'],['recent','Recent'],['hidden','Hidden']];
 
@@ -218,6 +230,12 @@ const TABS = [['all','All apps'],['watch','Watch'],['music','Music'],['tools','T
 const $ = s => document.querySelector(s);
 const cap = window.Capacitor;
 const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+const plugCache={};
+function plug(n){
+  if(plugCache[n]) return plugCache[n];
+  try{ const p=(cap.Plugins&&cap.Plugins[n])||(cap.registerPlugin&&cap.registerPlugin(n)); plugCache[n]=p; return p }
+  catch(e){ return null }
+}
 let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const pad = n => String(n).padStart(2,'0');
@@ -246,7 +264,7 @@ const EXT=/\.(jpe?g|png|webp|gif|bmp)$/i;
 
 async function scanSD(){
   if(!native) return [];
-  const FS = cap.Plugins && cap.Plugins.Filesystem;
+  const FS = plug('Filesystem');
   if(!FS) return [];
   try{ await FS.requestPermissions(); }catch(e){}
   let vols=[];
@@ -338,11 +356,12 @@ function renderTabs(){
 async function launch(pkg,name){
   if(pkg==='#videos') return openPlayer();
   st.recent=[name].concat(st.recent.filter(n=>n!==name)).slice(0,8); save();
-  const AL = native && cap.Plugins && cap.Plugins.AppLauncher;
+  const AL = native && plug('AppLauncher');
   const a=APPS.find(x=>x.n===name)||{};
   let ok=false;
-  if(AL){ try{ const r=await AL.openUrl({url:pkg}); ok=r.completed!==false }catch(e){ ok=false } }
-  if(!ok){ if(a.web) openWeb(name,a.web); else toast(AL?name+' is not installed':'Would open '+name+' on the TV box') }
+  if(AL){ for(const p of [pkg].concat(a.alt||[])){
+    try{ const r=await AL.openUrl({url:p}); if(r.completed!==false){ ok=true; break } }catch(e){} } }
+  if(!ok){ if(a.web) openWeb(name,a.web); else toast(AL?name+' is not installed':native?'App launcher plugin missing - run: npm i @capacitor/app-launcher, then npx cap sync':'Preview only: would open '+name) }
 }
 document.addEventListener('click',e=>{
   const app=e.target.closest('.app'), tb=e.target.closest('.tab'), q=e.target.closest('.qb');
@@ -425,14 +444,14 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('pointerdown',()=>{ if(locked && $('#boot').classList.contains('done')) unlock(); else armIdle() });
 
 /* Android back button via Capacitor */
-if(native && cap.Plugins.App){
-  cap.Plugins.App.addListener('backButton',()=>{
+if(native && plug('App')){
+  plug('App').addListener('backButton',()=>{
     if(webOpen) closeWeb();
     else if(vpOpen) (vmode==='play'?stopVid():closePlayer());
     else if(ctxOpen) closeCtx();
     else if(!locked) lock();
   });
-  cap.Plugins.App.addListener('resume',()=>{ loadImages(false); checkInstalled() });
+  plug('App').addListener('resume',()=>{ loadImages(false); checkInstalled() });
 }
 
 /* ===== saved state: pins, hidden, recents ===== */
@@ -445,11 +464,11 @@ ICONS.MovieBox='<path fill-rule="evenodd" d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 
 
 /* ===== in-launcher web view: no header, floating refresh + close ===== */
 let webOpen=false, webUrl='', webT;
-document.head.insertAdjacentHTML('beforeend','<style>#web{position:fixed;inset:0;z-index:42;background:#000}#web[hidden]{display:none}#web iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}#wbar{position:absolute;top:1.4rem;right:1.6rem;display:flex;gap:.8rem;transition:opacity .4s}#wbar.hide{opacity:0}.wb{width:3.8rem;height:3.8rem;border-radius:50%;background:rgba(20,16,14,.78);border:1px solid var(--edge);display:grid;place-items:center;font-size:1.7rem}.wb:focus,.wb:hover{background:#fff;color:#111;box-shadow:0 0 0 .2rem #fff}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#web{position:fixed;top:0;right:0;bottom:0;left:0;z-index:42;background:#000}#web[hidden]{display:none}#web iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;background:#111}#wbar{position:absolute;top:1.4rem;right:1.6rem;display:flex;gap:.8rem;transition:opacity .4s}#wbar.hide{opacity:0}.wb{width:3.8rem;height:3.8rem;border-radius:50%;background:rgba(20,16,14,.78);border:1px solid var(--edge);display:grid;place-items:center;font-size:1.7rem}.wb:focus,.wb:hover{background:#fff;color:#111;box-shadow:0 0 0 .2rem #fff}</style>');
 document.body.insertAdjacentHTML('beforeend','<div id="web" hidden><iframe id="wf" allow="autoplay; fullscreen; encrypted-media"></iframe><div id="wbar"><button class="wb" id="wrf" aria-label="Refresh">↻</button><button class="wb" id="wcl" aria-label="Close">✕</button></div></div>');
 function barShow(){ $('#wbar').classList.remove('hide'); clearTimeout(webT); webT=setTimeout(()=>$('#wbar').classList.add('hide'),5000) }
 async function openWeb(name,url){
-  const IAB=native&&cap.Plugins&&cap.Plugins.InAppBrowser;   // native WebView plugin, see notes
+  const IAB=native&&plug('InAppBrowser');   // native WebView plugin, see notes
   if(IAB&&IAB.openWebView){ try{ await IAB.openWebView({url,title:name,toolbarType:'blank',showReloadButton:true}); return }catch(e){} }
   webOpen=true; webUrl=url; $('#web').hidden=false; $('#wf').src=url; barShow(); $('#wrf').focus();
 }
@@ -469,9 +488,12 @@ ICONS.Videos='<path fill-rule="evenodd" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 
 /* ===== installed-app detection (needs <queries> in the manifest on Android 11+) ===== */
 const installed={};
 async function checkInstalled(){
-  const AL=native&&cap.Plugins&&cap.Plugins.AppLauncher; if(!AL) return;
+  const AL=native&&plug('AppLauncher'); if(!AL) return;
   for(const a of APPS){ if(a.pkg[0]==='#') continue;
-    try{ installed[a.pkg]=(await AL.canOpenUrl({url:a.pkg})).value }catch(e){ installed[a.pkg]=true } }
+    let any=false;
+    for(const p of [a.pkg].concat(a.alt||[])){ try{ if((await AL.canOpenUrl({url:p})).value){ any=true; break } }catch(e){ any=true; break } }
+    installed[a.pkg]=any; }
+  if(!Object.values(installed).some(Boolean)) for(const k in installed) installed[k]=true;
   renderApps();
 }
 
@@ -516,7 +538,7 @@ const SPEEDS=[1,1.25,1.5,2,.75], vv=$('#vv');
 const fmt=s=>{ if(!isFinite(s)) return '0:00'; const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+pad(m):m)+':'+pad(Math.floor(s%60)) };
 async function scanDir(folder,re){
   if(!native) return [];
-  const FS=cap.Plugins.Filesystem; let vols=[];
+  const FS=plug('Filesystem'); let vols=[];
   try{ vols=(await FS.readdir({path:'file:///storage'})).files }catch(e){}
   const roots=vols.map(v=>v.name||v).filter(n=>n!=='emulated'&&n!=='self').map(n=>'file:///storage/'+n);
   roots.push('file:///storage/emulated/0');
@@ -607,7 +629,7 @@ function setNet(ok,type){
   netOk=ok;
 }
 async function initNet(){
-  const N=native&&cap.Plugins&&cap.Plugins.Network;
+  const N=native&&plug('Network');
   if(N){
     try{ const s=await N.getStatus(); setNet(s.connected,s.connectionType) }catch(e){}
     N.addListener('networkStatusChange',s=>setNet(s.connected,s.connectionType));
